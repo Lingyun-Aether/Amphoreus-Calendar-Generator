@@ -1,1 +1,0 @@
-# Amphoreus-Calendar-Generator
