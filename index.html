@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>翁法罗斯 · 日历设计器</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/manifest.js"></script>
+  <script defer src="assets/fonts/fonts.js"></script>
+  <script defer src="assets/system-fonts.js"></script>
+  <script defer src="js/calendar.js"></script>
+  <script defer src="js/templates.js"></script>
+  <script defer src="js/assets.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/exporter.js"></script>
+  <script defer src="js/editor.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-brand">
+      <div class="app-symbol" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11.8" stroke="currentColor" stroke-width="1.2"/><path d="M16 2V30M2 16H30" stroke="currentColor" opacity=".46"/><path d="M16 8L18.8 13.2 24 16 18.8 18.8 16 24 13.2 18.8 8 16 13.2 13.2Z" fill="currentColor"/></svg></div>
+      <div><h1>日历设计器</h1><div class="brand-sub">AMPHOREUS CALENDAR STUDIO</div></div>
+      <span class="offline"><span></span> 离线</span>
+    </div>
+    <div class="header-tools">
+      <div class="save-state" id="saveStatus" title="编辑进度自动保存于此浏览器">准备就绪</div>
+      <button id="undoBtn" class="icon-btn" title="撤销 Ctrl+Z" aria-label="撤销">↶</button>
+      <button id="redoBtn" class="icon-btn" title="重做 Ctrl+Shift+Z" aria-label="重做">↷</button>
+      <span class="separator"></span>
+      <button id="loadTemplateBtn" class="button">导入模板</button>
+      <button id="saveTemplateBtn" class="button">保存模板</button>
+      <button id="resetBtn" class="button quiet" title="恢复原始模板">恢复</button>
+      <button id="helpBtn" class="icon-btn" aria-label="使用帮助" title="使用帮助">?</button>
+      <button id="exportBtn" class="button primary">导出 <span class="button-caret">↗</span></button>
+    </div>
+  </header>
+  <nav class="settings-bar">
+    <div class="toolbar-group">
+      <span class="toolbar-label">模板语言</span>
+      <div class="segments" id="languageSegments">
+        <button id="langZh" data-lang="zh" class="active">中文</button><button id="langEn" data-lang="en">English</button>
+      </div>
+    </div>
+    <div class="toolbar-group"><label class="toolbar-label" for="yearInput">年份</label><input id="yearInput" type="number" min="1" max="999999" step="1" value="2026"></div>
+    <div class="toolbar-group page-select">
+      <span class="toolbar-label">页面</span>
+      <button id="prevMonth" class="icon-btn flat" aria-label="上一页" title="上一页">‹</button>
+      <select id="monthSelect" aria-label="月历页面"></select>
+      <button id="nextMonth" class="icon-btn flat" aria-label="下一页" title="下一页">›</button>
+    </div>
+    <div class="toolbar-group"><label class="toolbar-label" for="weekStart">一周起始</label>
+      <select id="weekStart"><option value="0">星期日</option><option value="1">星期一</option></select>
+    </div>
+    <div class="toolbar-group"><label class="toolbar-label" for="weekdayMode">星期文字</label><select id="weekdayMode"><option value="en">英文</option><option value="zh">中文</option><option value="custom">自定义</option></select><button class="button compact" id="customWeekdaysBtn" hidden>编辑</button></div>
+    <button id="overviewBtn" class="button overview">▦&nbsp; 全年缩略图</button>
+    <div class="toolbar-spacer"></div>
+    <div class="toolbar-group scope-group">
+      <span class="toolbar-label">编辑范围</span>
+      <div class="segments">
+        <button id="scopeMonth" data-scope="month" class="active">仅本页</button><button id="scopeAll" data-scope="all">全年通用</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="workspace">
+    <aside class="layers-panel panel">
+      <div class="panel-header"><div><div class="eyebrow">LAYERS</div><h2>图层 <span id="layerCount" class="count"></span></h2></div>
+        <div class="add-wrap"><button id="addLayerBtn" class="icon-btn accent" title="新建图层" aria-label="新建图层">＋</button>
+          <div id="addMenu" class="popup-menu" hidden>
+            <button data-add="text">T　文字图层</button>
+            <button data-add="image">▧　导入图像</button>
+            <button data-add="rect">□　矩形</button>
+            <button data-add="ellipse">○　椭圆</button>
+            <button data-add="line">╱　线条</button>
+          </div>
+        </div>
+      </div>
+      <div class="scope-note" id="scopeNote">修改仅应用到当前页面</div>
+      <div class="layer-list" id="layersList" aria-label="图层列表"></div>
+      <div class="layer-actions">
+        <button id="layerUp" class="icon-btn" title="上移图层" aria-label="上移图层">↑</button>
+        <button id="layerDown" class="icon-btn" title="下移图层" aria-label="下移图层">↓</button>
+        <button id="duplicateLayer" class="button compact" title="复制图层">复制</button>
+        <button id="deleteLayer" class="button compact danger" title="删除图层">删除</button>
+        <button id="restoreLayer" class="button compact" title="恢复所选图层">恢复</button>
+      </div>
+      <div class="layer-hint">上方图层覆盖下方图层 · 拖动列表可排序</div>
+    </aside>
+
+    <section class="preview-panel" aria-label="设计预览">
+      <div class="preview-header">
+        <div class="preview-title"><div class="eyebrow" id="pageEyebrow">CALENDAR / 01</div><h2 id="pageTitle">门关月</h2></div>
+        <div class="preview-tools">
+          <button id="guidesBtn" class="button compact" aria-pressed="false" title="显示编辑辅助线">辅助线</button>
+          <button id="zoomFit" class="button compact" title="适应窗口">适应</button>
+          <label class="zoom-control"><input id="zoomSlider" type="range" min="30" max="400" step="5" value="100" aria-label="预览缩放"><span id="zoomValue">100%</span></label>
+          <button id="zoomActual" class="button compact" title="按原始像素显示">1:1</button>
+        </div>
+      </div>
+      <div id="stage" class="stage">
+        <div id="stageInner" class="stage-inner">
+          <div id="artboard" class="artboard"><div class="loading">正在加载原稿素材…</div></div>
+        </div>
+      </div>
+      <div class="preview-status"><span><span class="status-dot"></span> <span id="previewDimensions">1125 × 2436 px</span></span><span id="dateStatus"></span><span>SVG 实时预览</span></div>
+    </section>
+
+    <aside class="inspector-panel panel">
+      <div class="panel-header"><div><div class="eyebrow">PROPERTIES</div><h2>设计属性</h2></div><div class="tiny-badge" id="scopeBadge">本页</div></div>
+      <div class="inspector-tabs"><button id="layerTab" class="active">所选图层</button><button id="canvasTab">画布</button></div>
+      <div id="inspector" class="inspector" aria-label="参数编辑器"></div>
+    </aside>
+  </main>
+  <div class="app-footer"><span>AM-PHOREUS / 2026 REFERENCE EDITION</span><span>坐标基准 1125 × 2436 · 保留原稿插画与图形 · 本地运行</span></div>
+
+  <dialog id="overviewDialog" class="dialog overview-dialog">
+    <div class="dialog-header"><div><div class="eyebrow">YEAR AT A GLANCE</div><h2 id="overviewTitle">全年预览</h2></div><button class="icon-btn" data-close="overviewDialog" aria-label="关闭">×</button></div>
+    <div id="overviewGrid" class="overview-grid"></div>
+    <div class="dialog-footer"><span>选择任意页面进入编辑；预览反映当前模板配置。</span><button class="button primary" data-close="overviewDialog">完成</button></div>
+  </dialog>
+  <dialog id="exportDialog" class="dialog export-dialog">
+    <div class="dialog-header"><div><div class="eyebrow">EXPORT CALENDAR</div><h2>导出日历</h2></div><button class="icon-btn" data-close="exportDialog" aria-label="关闭">×</button></div>
+    <div class="dialog-body">
+      <section class="dialog-section">
+        <h3>生成范围</h3>
+        <div class="triple-choice" id="exportScopes"><button data-export-scope="current" class="active">当前页</button><button data-export-scope="selected">选择月份</button><button data-export-scope="all">全年 ZIP</button></div>
+        <div id="exportMonthChoices" class="month-choices" hidden></div>
+        <label class="checkbox-line" id="includeCoverRow" hidden><input id="includeCover" type="checkbox" checked> 全年包含首页</label>
+      </section>
+      <section class="dialog-section">
+        <h3>文件格式</h3>
+        <div class="triple-choice" id="formatChoices"><button data-format="png" class="active">PNG</button><button data-format="jpg">JPG</button><button data-format="svg">SVG</button></div>
+        <label class="checkbox-line"><input id="transparentExport" type="checkbox"> 透明背景（隐藏背景色及背景图层）</label>
+        <label class="field-line" id="jpgQualityRow" hidden><span>JPG 质量</span><input id="jpgQuality" type="range" min="60" max="100" value="96"><output id="jpgQualityValue">96%</output></label>
+      </section>
+      <section class="dialog-section">
+        <h3>分辨率</h3>
+        <label class="checkbox-line"><input id="customExportSize" type="checkbox"> 覆盖各页画布输出尺寸</label>
+        <div class="field-grid"><label>宽度 (px)<input id="exportWidth" type="number" min="1" max="16384" value="1125"></label><label>高度 (px)<input id="exportHeight" type="number" min="1" max="16384" value="2436"></label></div>
+        <label class="checkbox-line"><input id="exportRatio" type="checkbox" checked> 保持 1125 : 2436 比例</label>
+      </section>
+      <section class="dialog-section">
+        <h3>文件命名</h3>
+        <label class="field">文件名规则<input id="exportFilename" type="text" value="{year}-{mm}-{lang}"></label>
+        <p class="mini-help">变量：{year} 年份 · {mm} 两位月份 · {month} 月份 · {lang} 语言 · {title} 原稿标题 · {page} 页面类型</p>
+        <label class="field" id="zipNameRow">ZIP 文件名<input id="exportZipName" type="text" value="Amphoreus-{year}-{lang}"></label>
+        <p class="export-example" id="exportExample"></p>
+      </section>
+      <div id="exportProgress" class="progress-wrap" hidden><progress id="exportMeter" value="0" max="1"></progress><span id="exportProgressText">正在生成…</span></div>
+    </div>
+    <div class="dialog-footer"><span id="exportSummary"></span><button id="cancelExport" class="button" hidden>取消生成</button><button id="runExport" class="button primary">生成并下载</button></div>
+  </dialog>
+  <dialog id="weekdayDialog" class="dialog small-dialog">
+    <div class="dialog-header"><div><div class="eyebrow">WEEKDAY LABELS</div><h2>自定义星期标签</h2></div><button class="icon-btn" data-close="weekdayDialog" aria-label="关闭">×</button></div>
+    <div class="dialog-body"><p class="subtle">按真实星期填写七个标签；切换一周起始日时会自动重新排序。</p><div id="weekdayFields" class="field-grid"></div><div class="form-actions"><button class="button" id="weekdayShortZh">日、一、二…</button><button class="button" id="weekdayLongZh">周日、周一…</button><button class="button" id="weekdayEnglish">SUN、MON…</button></div></div>
+    <div class="dialog-footer"><button class="button" data-close="weekdayDialog">取消</button><button class="button primary" id="saveWeekdays">应用</button></div>
+  </dialog>
+  <dialog id="resetDialog" class="dialog small-dialog">
+    <div class="dialog-header"><div><div class="eyebrow">RESTORE</div><h2>恢复与重置</h2></div><button class="icon-btn" data-close="resetDialog" aria-label="关闭">×</button></div>
+    <div class="dialog-body reset-options">
+      <button data-reset="inherit"><b>清除本页修改</b><span>本页重新继承当前的全年通用样式。</span></button>
+      <button data-reset="page"><b>本页恢复原稿</b><span>恢复该页原始图层、文字、布局及素材，暂不继承全年修改。</span></button>
+      <button data-reset="all"><b>当前语言恢复完整原稿</b><span>清除该语言全部页面与全年设置的修改。</span></button>
+      <button data-reset="project"><b>重置整个项目</b><span>恢复中英文、年份、所有设置及导入素材初始状态。</span></button>
+    </div>
+    <div class="dialog-footer"><span>以上操作均可撤销。</span><button class="button" data-close="resetDialog">返回</button></div>
+  </dialog>
+  <dialog id="helpDialog" class="dialog small-dialog">
+    <div class="dialog-header"><div><div class="eyebrow">QUICK START</div><h2>使用帮助</h2></div><button class="icon-btn" data-close="helpDialog" aria-label="关闭">×</button></div>
+    <div class="dialog-body help-copy">
+      <p><b>1 · 选页面：</b>切换语言、年份、月份和一周的起始日。首页为第 0 页。</p>
+      <p><b>2 · 编辑图层：</b>选择左侧图层或直接点选画布上的元素，未锁定图层可拖拽。右侧可以精确设置位置、字体、配色和标注。</p>
+      <p><b>3 · 设置范围：</b>全年通用应用到当前语言的所有页面；本页覆盖优先。需要重新继承时选择「恢复 → 清除本页修改」。</p>
+      <p><b>4 · 自定义素材：</b>解锁图像图层后替换源图片，或新建图像。可导入字体，也可输入已安装的系统字体名称。</p>
+      <p><b>5 · 保存与导出：</b>自动保存编辑进度，另存模板 JSON 可携带导入图片及字体。可导出 PNG、JPG 和自包含 SVG，多个页面打包 ZIP。</p>
+      <div class="mini-callout">键盘快捷键：Ctrl+Z 撤销，Ctrl+Shift+Z / Ctrl+Y 重做。原稿字形为独立 SVG 矢量文字轮廓，调整文字内容或字距时使用可编辑字体回退。</div>
+    </div><div class="dialog-footer"><button class="button primary" data-close="helpDialog">返回设计</button></div>
+  </dialog>
+  <input type="file" id="templateFile" accept=".json,application/json" hidden>
+  <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif,.svg,.webp" hidden>
+  <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" hidden>
+  <datalist id="fontOptions"></datalist>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

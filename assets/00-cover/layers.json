@@ -1,0 +1,86 @@
+{
+  "layers": [
+    {
+      "id": "background",
+      "role": "background",
+      "name": "原背景与色彩光影",
+      "path": "assets/00-cover/background.webp",
+      "x": 0,
+      "y": 0,
+      "width": 1125,
+      "height": 2436
+    },
+    {
+      "id": "portrait",
+      "role": "portrait",
+      "name": "角色插画（含融合光影）",
+      "path": "assets/00-cover/portrait.webp",
+      "x": 90,
+      "y": 196,
+      "width": 948,
+      "height": 1579
+    },
+    {
+      "id": "portrait-frame",
+      "role": "frame",
+      "name": "插画描边与星形饰件",
+      "path": "assets/00-cover/portrait-frame.webp",
+      "x": 85,
+      "y": 222,
+      "width": 961,
+      "height": 1540
+    },
+    {
+      "id": "celestial-ornaments",
+      "role": "decoration",
+      "name": "天球纹饰、星环与侧线",
+      "path": "assets/00-cover/celestial-ornaments.webp",
+      "x": 0,
+      "y": 0,
+      "width": 1125,
+      "height": 1574
+    },
+    {
+      "id": "emblem",
+      "role": "decoration",
+      "name": "年份金色徽章",
+      "path": "assets/00-cover/emblem.webp",
+      "x": 81,
+      "y": 1542,
+      "width": 236,
+      "height": 230
+    },
+    {
+      "id": "cover-frame",
+      "role": "frame",
+      "name": "首页分隔线与边框",
+      "path": "assets/00-cover/cover-frame.webp",
+      "x": 0,
+      "y": 1872,
+      "width": 1125,
+      "height": 229
+    },
+    {
+      "id": "graphic-marks",
+      "role": "decoration",
+      "name": "细节纹饰与页脚图形",
+      "path": "assets/00-cover/graphic-marks.webp",
+      "x": 46,
+      "y": 1913,
+      "width": 1026,
+      "height": 497
+    }
+  ],
+  "clip": {
+    "x": 90,
+    "y": 196,
+    "w": 948,
+    "h": 1579,
+    "d": "M459.5,0.0 486.0,-0.5 535.0,3.5 570.0,9.5 609.0,19.5 641.0,30.5 676.0,45.5 710.0,63.5 746.0,86.5 793.0,124.5 830.5,163.0 854.5,193.0 881.5,234.0 901.5,272.0 917.5,310.0 927.5,340.0 941.5,403.0 947.5,474.0 947.5,1574.0 943.0,1578.5 443.0,1577.5 412.0,1574.5 372.0,1567.5 308.0,1548.5 247.0,1520.5 206.0,1495.5 161.0,1460.5 126.5,1427.0 89.5,1382.0 63.5,1342.0 36.5,1288.0 19.5,1241.0 5.5,1181.0 -0.5,1121.0 -0.5,457.0 6.5,391.0 16.5,347.0 28.5,310.0 44.5,272.0 60.5,241.0 97.5,185.0 124.5,153.0 153.0,124.5 200.0,86.5 254.0,53.5 313.0,27.5 351.0,15.5 386.0,7.5 428.0,1.5Z"
+  },
+  "layerError": {
+    "mae": 0.0,
+    "max": 0,
+    "pct_gt2": 0.0
+  }
+}

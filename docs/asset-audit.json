@@ -1,0 +1,171 @@
+[
+  {
+    "month": 0,
+    "masked_zh": 189614,
+    "masked_en": 150121,
+    "recovered_from_pair": 61095,
+    "inpainted_overlap": 128519,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 29181
+  },
+  {
+    "month": 1,
+    "masked_zh": 249953,
+    "masked_en": 264686,
+    "recovered_from_pair": 49455,
+    "inpainted_overlap": 200498,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 100701
+  },
+  {
+    "month": 2,
+    "masked_zh": 233810,
+    "masked_en": 242282,
+    "recovered_from_pair": 51487,
+    "inpainted_overlap": 182323,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 101122
+  },
+  {
+    "month": 3,
+    "masked_zh": 262261,
+    "masked_en": 277759,
+    "recovered_from_pair": 49673,
+    "inpainted_overlap": 212588,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 100576
+  },
+  {
+    "month": 4,
+    "masked_zh": 257991,
+    "masked_en": 273479,
+    "recovered_from_pair": 47162,
+    "inpainted_overlap": 210829,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 99044
+  },
+  {
+    "month": 5,
+    "masked_zh": 261449,
+    "masked_en": 267393,
+    "recovered_from_pair": 59772,
+    "inpainted_overlap": 201677,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 99513
+  },
+  {
+    "month": 6,
+    "masked_zh": 246655,
+    "masked_en": 260326,
+    "recovered_from_pair": 46334,
+    "inpainted_overlap": 200321,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 100565
+  },
+  {
+    "month": 7,
+    "masked_zh": 249758,
+    "masked_en": 251707,
+    "recovered_from_pair": 51741,
+    "inpainted_overlap": 198017,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 100827
+  },
+  {
+    "month": 8,
+    "masked_zh": 272628,
+    "masked_en": 279131,
+    "recovered_from_pair": 58693,
+    "inpainted_overlap": 213935,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 100481
+  },
+  {
+    "month": 9,
+    "masked_zh": 256897,
+    "masked_en": 276089,
+    "recovered_from_pair": 48891,
+    "inpainted_overlap": 208006,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 100586
+  },
+  {
+    "month": 10,
+    "masked_zh": 256220,
+    "masked_en": 257253,
+    "recovered_from_pair": 54843,
+    "inpainted_overlap": 201377,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 99677
+  },
+  {
+    "month": 11,
+    "masked_zh": 257849,
+    "masked_en": 277788,
+    "recovered_from_pair": 41434,
+    "inpainted_overlap": 216415,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 101275
+  },
+  {
+    "month": 12,
+    "masked_zh": 256616,
+    "masked_en": 254153,
+    "recovered_from_pair": 52528,
+    "inpainted_overlap": 204088,
+    "layers": {
+      "mae": 0.0,
+      "max": 0,
+      "pct_gt2": 0.0
+    },
+    "retouch_pixels": 99977
+  }
+]

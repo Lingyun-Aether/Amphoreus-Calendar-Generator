@@ -1,0 +1,96 @@
+{
+  "layers": [
+    {
+      "id": "background",
+      "role": "background",
+      "name": "原背景与色彩光影",
+      "path": "assets/09-sep/background.webp",
+      "x": 0,
+      "y": 0,
+      "width": 1125,
+      "height": 2436
+    },
+    {
+      "id": "portrait",
+      "role": "portrait",
+      "name": "角色插画（含融合光影）",
+      "path": "assets/09-sep/portrait.webp",
+      "x": 90,
+      "y": 196,
+      "width": 948,
+      "height": 1424
+    },
+    {
+      "id": "calendar-panel",
+      "role": "panel",
+      "name": "日历区域渐变底纹",
+      "path": "assets/09-sep/calendar-panel.webp",
+      "x": 95,
+      "y": 1708,
+      "width": 936,
+      "height": 541
+    },
+    {
+      "id": "portrait-frame",
+      "role": "frame",
+      "name": "插画描边与星形饰件",
+      "path": "assets/09-sep/portrait-frame.webp",
+      "x": 85,
+      "y": 196,
+      "width": 968,
+      "height": 1429
+    },
+    {
+      "id": "celestial-ornaments",
+      "role": "decoration",
+      "name": "天球纹饰、星环与侧线",
+      "path": "assets/09-sep/celestial-ornaments.webp",
+      "x": 0,
+      "y": 0,
+      "width": 1125,
+      "height": 1374
+    },
+    {
+      "id": "emblem",
+      "role": "decoration",
+      "name": "月份徽记",
+      "path": "assets/09-sep/emblem.webp",
+      "x": 66,
+      "y": 1400,
+      "width": 237,
+      "height": 224
+    },
+    {
+      "id": "calendar-frame",
+      "role": "frame",
+      "name": "日历金色边框",
+      "path": "assets/09-sep/calendar-frame.webp",
+      "x": 0,
+      "y": 1750,
+      "width": 1125,
+      "height": 564
+    },
+    {
+      "id": "graphic-marks",
+      "role": "decoration",
+      "name": "细节纹饰与页脚图形",
+      "path": "assets/09-sep/graphic-marks.webp",
+      "x": 46,
+      "y": 2364,
+      "width": 1034,
+      "height": 37
+    }
+  ],
+  "clip": {
+    "x": 90,
+    "y": 196,
+    "w": 948,
+    "h": 1424,
+    "d": "M459.5,0.0 486.0,-0.5 535.0,3.5 570.0,9.5 609.0,19.5 641.0,30.5 676.0,45.5 710.0,63.5 746.0,86.5 793.0,124.5 821.5,153.0 848.5,185.0 885.5,241.0 901.5,272.0 917.5,310.0 929.5,347.0 939.5,391.0 944.5,427.0 947.5,474.0 947.5,1419.0 943.0,1423.5 443.0,1422.5 412.0,1419.5 372.0,1412.5 319.0,1397.5 279.0,1381.5 223.0,1351.5 184.0,1324.5 150.0,1295.5 111.5,1255.0 74.5,1205.0 46.5,1155.0 27.5,1110.0 15.5,1072.0 6.5,1032.0 -0.5,966.0 -0.5,457.0 3.5,410.0 10.5,371.0 18.5,340.0 33.5,297.0 60.5,241.0 97.5,185.0 124.5,153.0 153.0,124.5 200.0,86.5 254.0,53.5 313.0,27.5 351.0,15.5 386.0,7.5 428.0,1.5Z"
+  },
+  "layerError": {
+    "mae": 0.0,
+    "max": 0,
+    "pct_gt2": 0.0
+  }
+}
