@@ -1,6 +1,6 @@
 # 翁法罗斯日历生成器 | Amphoreus Calendar Generator
 
-基于《崩坏：星穹铁道》2026 年翁法罗斯日历制作的离线日历编辑与生成工具，提供中英文首页及十二个月的可编辑模板，支持自定义排版、素材替换和批量导出。  
+基于《崩坏：星穹铁道》2026 年翁法罗斯日历制作的离线同人日历编辑与生成工具，提供中英文首页及十二个月的可编辑模板，支持自定义排版、素材替换和批量导出。  
 An offline calendar editor and generator based on the 2026 Amphoreus calendar from *Honkai: Star Rail*. It provides editable Chinese and English templates for the cover and all twelve months, with support for custom layouts, asset replacement, and batch export.
 
 ## 启动 Getting Started
