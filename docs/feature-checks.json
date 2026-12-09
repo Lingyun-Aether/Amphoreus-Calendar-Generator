@@ -1,0 +1,13 @@
+[
+  "Gregorian leap years / weekday offsets",
+  "Exact supplied default families and weights",
+  "Independent weekday mode, custom seven labels and Monday ordering",
+  "Shared styles / per-month overrides / layer order / restore",
+  "Undo / redo / persisted project",
+  "Import SVG and font, configuration JSON round trip",
+  "Custom font/image, leap month and transparent PNG export",
+  "Custom-size JPG export",
+  "Portable vector SVG with imported font and image",
+  "13-page full-resolution PNG ZIP (2027, Monday start)",
+  "Selected-month JPG ZIP and filename rule"
+]
