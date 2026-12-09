@@ -5,8 +5,8 @@ An offline calendar editor and generator based on the 2026 Amphoreus calendar fr
 
 ## 启动 Getting Started
 
-完整解压项目，双击 `Start-Calendar.bat`，自动读取 Windows 系统字体并打开编辑器。也可直接在 Chrome 或 Edge 中打开 `index.html`。  
-Extract the entire project and double-click `Start-Calendar.bat` to automatically load Windows system fonts and open the editor. Alternatively, open `index.html` directly in Chrome or Edge.
+完整解压项目，双击 `Start-Calendar.bat`，自动读取 Windows 系统字体并打开编辑器。也可直接在任意浏览器中打开 `index.html`。  
+Extract the entire project and double-click `Start-Calendar.bat` to automatically load Windows system fonts and open the editor. Alternatively, open `index.html` directly in a browser.
 
 ## 日历设置 Calendar Settings
 
