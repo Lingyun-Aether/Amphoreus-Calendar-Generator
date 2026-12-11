@@ -49,7 +49,7 @@ Filename patterns support `{year}` (year), `{mm}` (two-digit month), `{month}` (
 ## 素材来源与版权 Asset Sources and Copyright
 
 本项目使用的角色插画、背景、徽记、纹饰及其提取、修复后的美术素材均源自《崩坏：星穹铁道》官方发布的 2026 年翁法罗斯日历（中英文版），相关美术素材版权归 miHoYo、COGNOSPHERE 及原权利人所有。  
-本项目 `main` 分支下 `fonts` 文件夹中所含的 HarmonyOS Sans SC 相关字体文件的版权归 Huawei Device Co., Ltd. 所有，本项目仅作随软件的非盈利性再分发。  
+本项目 `main` 分支下 `fonts` 文件夹中所含的 HarmonyOS Sans SC 相关字体文件的版权归 Huawei Device Co., Ltd. 所有，本项目仅作随软件的非盈利性原件再分发。  
 The character illustrations, backgrounds, emblems, decorative motifs, and art assets extracted or restored from them used in this project are sourced from the official 2026 Amphoreus calendar (Chinese and English editions) released for *Honkai: Star Rail*. Copyright in these art assets belongs to miHoYo, COGNOSPHERE, and the original rights holders.  
 The HarmonyOS Sans SC font files contained in the `fonts` directory of this project's `main` branch are copyrighted by Huawei Device Co., Ltd. They are redistributed solely as part of the software for non-commercial purposes.
 
